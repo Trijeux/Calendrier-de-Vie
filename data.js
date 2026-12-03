@@ -145,6 +145,13 @@ const SEMAINES = {
 //  Journées particulières (remplacent la semaine type ce jour-là).
 // ---------------------------------------------------------------------
 const JOURS = {
+  "2026-12-07": [
+    { debut: "09:30", fin: "10:00", cat: "jeu",    titre: "Projet bachelor (jeu)" },
+    { debut: "10:00", fin: "10:15", cat: "groupe", titre: "Stand-up meeting (max 10h20)" },
+    { debut: "10:15", fin: "12:00", cat: "jeu",    titre: "Projet bachelor (jeu)" },
+    { debut: "14:00", fin: "15:00", cat: "groupe", titre: "Réunion avec Nico (Projet commun)" },
+    { debut: "15:00", fin: "16:30", cat: "groupe", titre: "Projet commun : travail solo (avant le build de mardi)" },
+  ],
   "2026-12-03": [
     { debut: "09:30", fin: "12:30", cat: "groupe", titre: "Sprint 4 review (à distance, avec les profs)" },
     { debut: "14:00", fin: "16:30", cat: "groupe", titre: "Projet commun : discussions et décisions avec le groupe" },
