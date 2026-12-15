@@ -44,9 +44,9 @@ sous forme de PWA publiée sur https://trijeux.github.io/Calendrier-de-Vie/ (Git
 - Semaine STAB avant chaque MS. SP6 (24/12 au 14/01) = sprint vacances, léger.
 
 ## Planning de l'école (calendrier des profs, pas le planning officiel du bachelor)
-- Export CSV du 26/11/2026 dans les fichiers du projet (`planning/planning-ecole-2026-11-26.csv`). Classe de l'utilisateur : GP-924.
+- Dernier export CSV : 15/12/2026 dans les fichiers du projet (`planning/planning-ecole-2026-12-15.csv`, l'ancien du 26/11 reste à côté). Classe de l'utilisateur : GP-924.
 - Semaines summatives (pas de cours) : 16-20/11, 15-19/02, 03-07/05, 19-23/07 ; corrections 26-30/07. Fériés : 26/03, 29/03, 06/05, 17/05.
 
 ## Infos en attente (au 05/11/2026)
-- Ven 18 déc 2026 = présentation du Projet commun aux profs du bachelor (confirmé). La présentation de l'état de l'art (mémoire) est confirmée en janvier 2027, date précise à venir (limite provisoire des tâches : 11 janv).
+- Jeu 17 déc 2026 9h30 = rendu du support de présentation du jeu (ASP) ; ven 18 déc = présentation du jeu (ASP) à l'Octagone (export du 15/12). La présentation du Projet commun aux profs du 18 déc n'y apparaît plus : à confirmer. Sprint 5 review déplacée au mer 23/12 (à distance selon l'école, même jour que la MS2). Présentation perso : mer 13/01 13h30, salle Leman. La présentation de l'état de l'art (mémoire) est confirmée en janvier 2027, date précise à venir (limite provisoire des tâches : 11 janv).
 - Indisponible du 24 déc 2026 au 2 janv 2027. École fermée jusqu'au 8 janv.
