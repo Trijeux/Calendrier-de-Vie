@@ -92,16 +92,58 @@ const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/cs
     return { id, date: e.date, time, title, notes: notes.join(" · "), category: categorie(e.cat), reminder: 0, alarm: alarme(e) };
   });
 
+  // Regroupement en répétitions hebdomadaires : un même créneau (même titre, heure, notes, réglages)
+  // qui revient les mêmes jours plusieurs semaines de suite devient un seul événement
+  // repeat "weekly" (weekdays = jours JS, 0 = dimanche ; until = dernière date incluse).
+  // Une semaine différente (exception, vacances, review…) coupe la série.
+  const jourDe = (s) => { const [y, m, j] = s.split("-").map(Number); return new Date(Date.UTC(y, m - 1, j)); };
+  const semaineNo = (s) => Math.floor((jourDe(s).getTime() / 86400000 + 3) / 7); // semaines du lundi
+  const parCle = {};
+  evenements.forEach((e) => {
+    const cle = JSON.stringify([e.title, e.time, e.notes, e.category, e.reminder, e.alarm]);
+    (parCle[cle] = parCle[cle] || []).push(e);
+  });
+  const series = [];
+  Object.values(parCle).forEach((liste) => {
+    const semaines = new Map();
+    liste.forEach((e) => {
+      const n = semaineNo(e.date);
+      if (!semaines.has(n)) semaines.set(n, []);
+      semaines.get(n).push(e);
+    });
+    const nums = [...semaines.keys()].sort((x, y) => x - y);
+    const sig = (n) => semaines.get(n).map((e) => jourDe(e.date).getUTCDay()).sort().join(",");
+    let run = [];
+    const fermer = () => {
+      if (!run.length) return;
+      const tous = run.flatMap((n) => semaines.get(n)).sort((x, y) => x.date.localeCompare(y.date));
+      const premier = tous[0];
+      if (tous.length === 1) series.push({ ...premier, repeat: "none", weekdays: [], until: null });
+      else {
+        const weekdays = sig(run[0]).split(",").map(Number);
+        const id = "cdv-" + crypto.createHash("sha1").update("serie|" + premier.id).digest("hex").slice(0, 16);
+        series.push({ ...premier, id, repeat: "weekly", weekdays, until: tous[tous.length - 1].date });
+      }
+      run = [];
+    };
+    nums.forEach((n) => {
+      if (run.length && (n !== run[run.length - 1] + 1 || sig(n) !== sig(run[0]))) fermer();
+      run.push(n);
+    });
+    fermer();
+  });
+
   const ancien = fs.existsSync(ETAT) ? JSON.parse(fs.readFileSync(ETAT, "utf8")) : { events: {}, deleted: {} };
   const maintenant = Date.now();
   const nouveau = { events: {}, deleted: { ...ancien.deleted } };
-  const events = evenements.sort((a, b) => (a.date + (a.time || "")).localeCompare(b.date + (b.time || ""))).map((e) => {
+  const events = series.sort((a, b) => (a.date + (a.time || "")).localeCompare(b.date + (b.time || ""))).map((e) => {
     const empreinte = crypto.createHash("sha1").update(JSON.stringify(e)).digest("hex");
     const a = ancien.events[e.id];
     const updatedAt = a && a.empreinte === empreinte ? a.updatedAt : maintenant;
     nouveau.events[e.id] = { empreinte, updatedAt };
     delete nouveau.deleted[e.id];
-    return { ...e, repeat: "none", weekdays: [], until: null,
+    return { id: e.id, date: e.date, time: e.time, title: e.title, notes: e.notes, category: e.category,
+      reminder: e.reminder, repeat: e.repeat, weekdays: e.weekdays, until: e.until, alarm: e.alarm,
       alarmSoundAndroid: null, alarmSoundPc: null, alarmMediaAndroid: null, alarmMediaPc: null, updatedAt };
   });
   Object.keys(ancien.events).forEach((id) => { if (!nouveau.events[id]) nouveau.deleted[id] = maintenant; });
