@@ -690,6 +690,9 @@
     synchroniser();
   });
 
+  // Pour l'export vers l'autre appli (outils/export-renarde.js) : contenu d'un jour donné.
+  window.CDV_JOURNEE = (s) => journee(parse(s));
+
   if ("serviceWorker" in navigator && location.protocol !== "file:") {
     // Recharge une fois quand une nouvelle version de l'appli prend la main.
     const avaitUnControleur = !!navigator.serviceWorker.controller;

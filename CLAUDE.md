@@ -14,6 +14,7 @@ sous forme de PWA publiée sur https://trijeux.github.io/Calendrier-de-Vie/ (Git
 - Deux choses prévues en même temps vont dans `CONFLITS` de `data.js` (section Conflits de l'écran Aujourd'hui). Signale chaque nouveau conflit à l'utilisateur et retire-le une fois réglé.
 - `coches.json` est écrit par l'appli (coches de l'utilisateur, via son jeton GitHub) : ne le modifie pas à la main, et fais toujours `git pull` avant de pousser. Le journal des imprévus reste sur le téléphone : l'utilisateur l'envoie dans la conversation.
 - Ne change jamais l'`id` d'une tâche existante dans `TACHES` (sinon la coche est perdue sur le téléphone).
+- **Export pour l'autre appli de l'utilisateur (format `calendrier-renarde`)** : après chaque changement du planning, lance `node outils/export-renarde.js /mnt/project-files/exports/calendrier-renarde.json`, commite `outils/renarde-etat.json` (il garde les id stables et la liste des supprimés) et envoie le fichier à l'utilisateur pour qu'il l'importe.
 
 ## Priorités de l'utilisateur
 - Il est déjà à la limite : le repos et la marge pour les imprévus passent avant tout.
