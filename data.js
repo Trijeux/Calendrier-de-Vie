@@ -92,12 +92,10 @@ const ECHEANCES = [
   { date: "2026-11-05", heure: "09:30", cat: "groupe",  titre: "MS1 review : Foundations (groupe)" },
   { date: "2026-11-20", heure: "09:30", cat: "groupe",  titre: "Sprint 3 review (groupe, à distance)", note: "Exceptionnellement un vendredi, pas de cours de Spé ce jour-là." },
   { date: "2026-12-03", heure: "09:30", cat: "groupe",  titre: "Sprint 4 review (groupe, à distance)" },
-  { date: "2026-12-22", heure: "14:00", cat: "groupe",  titre: "Build final avant la MS2 review (groupe)" },
-  { date: "2026-12-23", heure: "09:30", cat: "groupe",  titre: "Sprint 5 review / MS2 review : PoC / boucle principale (groupe)", note: "Exceptionnellement un mercredi. Le planning école l'indique « Sprint 5 review » à distance (9h30-12h30)." },
+  { date: "2026-12-23", heure: "09:30", cat: "groupe",  titre: "Sprint 5 review (groupe, à distance)", note: "Exceptionnellement un mercredi. Le planning du groupe a changé." },
   { date: "2026-11-26", heure: "13:30", cat: "perso",   titre: "Présentation des projets perso (Solo Rhyme + jeu de cartes)", lieu: "Salle Leman" },
   { date: "2026-12-17", heure: "09:30", cat: "jeu",     titre: "Rendu du support de présentation Advanced Specialised Project (le jeu)", note: "Échéance notée (sommatif) dans le planning école du 15/12." },
-  { date: "2026-12-18", heure: "09:30", cat: "jeu",     titre: "F3 Présentation Advanced Specialised Project (le jeu)", lieu: "Octagone" },
-  { date: "2026-12-18", heure: "09:30", cat: "groupe",  titre: "Présentation du Projet commun aux profs du bachelor", a_confirmer: true, note: "N'apparaît plus dans le planning école : ce créneau y est la présentation du jeu." },
+  { date: "2026-12-18", heure: "09:30", cat: "jeu",     titre: "F3 Présentation Advanced Specialised Project (le jeu)", lieu: "Carouge (locaux de l'école)" },
   { date: "2026-12-18", heure: "23:59", cat: "jeu",     titre: "F3 Rendu Advanced Specialised Project (le jeu)" },
   { date: "2027-01-13", heure: "13:30", cat: "perso",   titre: "Présentation des projets perso (Solo Rhyme + jeu de cartes)", lieu: "Salle Leman" },
   { date: "2027-01-14", heure: "09:30", cat: "groupe",  titre: "Sprint 6 review (groupe)", lieu: "Petit Muveran" },
@@ -135,8 +133,8 @@ const SEMAINES = {
   "2026-11-23": { focus: "jeu",     conseil: "Présentation perso jeudi 13h30. Le reste de la semaine reste normal." },
   "2026-11-30": { focus: "memoire", conseil: "Avance l'état de l'art tranquillement (présentation en janvier). Sprint 4 review du groupe jeudi matin, à distance." },
   "2026-12-07": { focus: "jeu",     conseil: "Prépare la présentation du jeu (support à rendre le 17, présentation le 18). L'état de l'art peut attendre janvier." },
-  "2026-12-14": { focus: "jeu",     conseil: "Grosse semaine : support de présentation du jeu à rendre jeudi 9h30, présentation du jeu vendredi à l'Octagone et rendu du jeu vendredi soir. Le groupe entre en stabilisation (STAB) : seulement des corrections, pas de nouvelle feature. Projets perso au strict minimum." },
-  "2026-12-21": { focus: "jeu",     conseil: "Fin de la STAB du groupe et review mercredi 23 au matin (Sprint 5 / MS2, à distance selon l'école). Lundi et mardi calmes, puis repos complet dès le 24." },
+  "2026-12-14": { focus: "jeu",     conseil: "Grosse semaine : support de présentation du jeu à rendre jeudi 9h30, présentation du jeu vendredi à Carouge et rendu du jeu vendredi soir. Le groupe entre en stabilisation (STAB) : seulement des corrections, pas de nouvelle feature. Projets perso au strict minimum." },
+  "2026-12-21": { focus: "jeu",     conseil: "Fin de la STAB du groupe et Sprint 5 review mercredi 23 au matin (à distance). Lundi et mardi calmes, puis repos complet dès le 24." },
   "2026-12-28": { focus: "repos",   conseil: "Repos. Rien à faire." },
   "2027-01-04": { focus: "groupe",  conseil: "École fermée, sprint vacances pour le groupe (pas besoin de beaucoup bosser). Priorité au Major Project Proposal." },
   "2027-01-11": { focus: "memoire", conseil: "Présentation perso mercredi 13h30 (dans tes heures perso), Sprint 6 review du groupe jeudi, Proposal vendredi 9h30. Rien d'autre de lourd." },
@@ -198,7 +196,7 @@ const JOURS = {
     { debut: "14:50", fin: "16:30", cat: "tampon", titre: "Tampon imprévus" },
   ],
   "2026-12-23": [
-    { debut: "09:30", fin: "12:30", cat: "groupe", titre: "Sprint 5 / MS2 review (à distance selon l'école, avec les profs)" },
+    { debut: "09:30", fin: "12:30", cat: "groupe", titre: "Sprint 5 review (à distance, avec les profs)" },
     { debut: "13:30", fin: "16:30", cat: "groupe", titre: "Projet commun (avec les profs)" },
   ],
   "2027-01-07": [
@@ -206,8 +204,8 @@ const JOURS = {
     { debut: "14:00", fin: "16:30", cat: "groupe", titre: "Groupe : sprint vacances (léger)" },
   ],
   "2026-12-18": [
-    { debut: "09:30", fin: "12:30", cat: "jeu",    titre: "Présentation du jeu (Advanced Specialised Project)", lieu: "Octagone" },
-    { debut: "13:30", fin: "16:30", cat: "jeu",    titre: "Présentation du jeu (Advanced Specialised Project)", lieu: "Octagone" },
+    { debut: "09:30", fin: "12:30", cat: "jeu",    titre: "Présentation du jeu (Advanced Specialised Project)", lieu: "Carouge (locaux de l'école)" },
+    { debut: "13:30", fin: "16:30", cat: "jeu",    titre: "Présentation du jeu (Advanced Specialised Project)", lieu: "Carouge (locaux de l'école)" },
     { debut: "",      fin: "23:59", cat: "jeu",    titre: "Rendu du jeu avant 23h59" },
   ],
   "2027-01-14": [
@@ -233,10 +231,9 @@ const TACHES = [
   { id: "jeu-version",     cat: "jeu",     pour: "2026-12-09", echeance: "2026-12-18", titre: "Jeu : version présentable" },
   { id: "mem-support",     cat: "memoire", pour: "2027-01-07", echeance: "2027-01-11", titre: "État de l'art : support de présentation" },
   { id: "jeu-support",     cat: "jeu",     pour: "2026-12-15", echeance: "2026-12-17", titre: "Jeu : support de présentation (à rendre jeudi 17 avant 9h30)" },
-  { id: "grp-pres-spe",    cat: "groupe",  pour: "2026-12-16", echeance: "2026-12-18", titre: "Préparer la présentation du Projet commun aux profs du bachelor" },
   { id: "jeu-rendu-f3",    cat: "jeu",     pour: "2026-12-18", echeance: "2026-12-18", titre: "Jeu : déposer le rendu F3" },
   { id: "prop-plan",       cat: "memoire", pour: "2027-01-06", echeance: "2027-01-15", titre: "Major Project Proposal : plan" },
-  { id: "grp-stab",        cat: "groupe",  pour: "2026-12-22", echeance: "2026-12-23", titre: "Groupe : stabilisation avant la MS2 review" },
+  { id: "grp-stab",        cat: "groupe",  pour: "2026-12-22", echeance: "2026-12-23", titre: "Groupe : préparer la Sprint 5 review" },
   { id: "prop-redac",      cat: "memoire", pour: "2027-01-12", echeance: "2027-01-15", titre: "Major Project Proposal : rédaction" },
   { id: "perso-pres-jan",  cat: "perso",   pour: "2027-01-12", echeance: "2027-01-13", titre: "Préparer la présentation perso de janvier (dans tes heures perso)" },
   { id: "prop-rendu",      cat: "memoire", pour: "2027-01-14", echeance: "2027-01-15", titre: "Major Project Proposal : relecture et rendu" },
@@ -248,6 +245,7 @@ const TACHES = [
 // ---------------------------------------------------------------------
 // "id" permet de les cocher (une fois cochés, ils disparaissent). Ne jamais changer un id.
 const RAPPELS = [
+  { id: "rap-planning-groupe", titre: "Retrouver le nouveau planning du groupe", note: "Le 23/12 est une Sprint 5 review : la MS2 et la semaine de STAB ont sans doute bougé." },
   { id: "rap-date-eda",  titre: "Confirmer la date de l'état de l'art", note: "En janvier, date précise à venir. Les tâches ont une limite provisoire au 11 janvier." },
 ];
 
@@ -257,8 +255,6 @@ const RAPPELS = [
 //  On les retire d'ici une fois réglés.
 // ---------------------------------------------------------------------
 const CONFLITS = [
-  { date: "2026-12-23", titre: "Sprint 5 review ou MS2 review ? À distance ou en présentiel ?", detail: "Le planning école met la Sprint 5 review à distance le 23 au matin, ton groupe prévoyait la MS2 en présentiel. Vérifie avec Nicolas Brière." },
-  { date: "2026-12-18", titre: "Présentation du jeu (toute la journée, Octagone) et présentation du Projet commun aux profs", detail: "Le planning école ne montre plus que la présentation du jeu ce jour-là. Vérifie si la présentation du Projet commun a toujours lieu le 18." },
   { date: "2027-02-19", titre: "Cours de Spé 9/9 pendant la semaine summative (pas de cours prévu)", detail: "Probablement annulé ou déplacé : à vérifier." },
 ];
 
