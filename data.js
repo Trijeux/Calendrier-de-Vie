@@ -133,11 +133,11 @@ const SEMAINES = {
   "2026-11-23": { focus: "jeu",     conseil: "Présentation perso jeudi 13h30. Le reste de la semaine reste normal." },
   "2026-11-30": { focus: "memoire", conseil: "Avance l'état de l'art tranquillement (présentation en janvier). Sprint 4 review du groupe jeudi matin, à distance." },
   "2026-12-07": { focus: "jeu",     conseil: "Prépare la présentation du jeu (support à rendre le 17, présentation le 18). L'état de l'art peut attendre janvier." },
-  "2026-12-14": { focus: "jeu",     conseil: "Grosse semaine : support de présentation du jeu à rendre jeudi 9h30, présentation du jeu vendredi à Carouge et rendu du jeu vendredi soir. Le groupe entre en stabilisation (STAB) : seulement des corrections, pas de nouvelle feature. Projets perso au strict minimum." },
-  "2026-12-21": { focus: "jeu",     conseil: "Fin de la STAB du groupe et Sprint 5 review mercredi 23 au matin (à distance). Lundi et mardi calmes, puis repos complet dès le 24." },
+  "2026-12-14": { focus: "jeu",     conseil: "Grosse semaine : support de présentation du jeu à rendre jeudi 9h30, présentation du jeu vendredi à Carouge et rendu du jeu vendredi soir. Le groupe continue la PoC (pas de STAB cette fois). Projets perso au strict minimum." },
+  "2026-12-21": { focus: "jeu",     conseil: "Sprint 5 review du groupe mercredi 23 au matin (à distance). Lundi et mardi calmes, puis repos complet dès le 24." },
   "2026-12-28": { focus: "repos",   conseil: "Repos. Rien à faire." },
-  "2027-01-04": { focus: "groupe",  conseil: "École fermée, sprint vacances pour le groupe (pas besoin de beaucoup bosser). Priorité au Major Project Proposal." },
-  "2027-01-11": { focus: "memoire", conseil: "Présentation perso mercredi 13h30 (dans tes heures perso), Sprint 6 review du groupe jeudi, Proposal vendredi 9h30. Rien d'autre de lourd." },
+  "2027-01-04": { focus: "groupe",  conseil: "École fermée, sprint vacances pour le groupe, fin de la PoC (pas besoin de beaucoup bosser). Priorité au Major Project Proposal." },
+  "2027-01-11": { focus: "memoire", conseil: "Le groupe démarre la Vertical Slice (jusqu'à la MS3 du 11 février). Présentation perso mercredi 13h30 (dans tes heures perso), Sprint 6 review du groupe jeudi, Proposal vendredi 9h30. Rien d'autre de lourd." },
 };
 
 // ---------------------------------------------------------------------
@@ -200,8 +200,8 @@ const JOURS = {
     { debut: "13:30", fin: "16:30", cat: "groupe", titre: "Projet commun (avec les profs)" },
   ],
   "2027-01-07": [
-    { debut: "09:30", fin: "12:00", cat: "groupe", titre: "Groupe : sprint vacances (léger)" },
-    { debut: "14:00", fin: "16:30", cat: "groupe", titre: "Groupe : sprint vacances (léger)" },
+    { debut: "09:30", fin: "12:00", cat: "groupe", titre: "Groupe : sprint vacances, fin de la PoC (léger)" },
+    { debut: "14:00", fin: "16:30", cat: "groupe", titre: "Groupe : sprint vacances, fin de la PoC (léger)" },
   ],
   "2026-12-18": [
     { debut: "09:30", fin: "12:30", cat: "jeu",    titre: "Présentation du jeu (Advanced Specialised Project)", lieu: "Carouge (locaux de l'école)" },
@@ -245,7 +245,6 @@ const TACHES = [
 // ---------------------------------------------------------------------
 // "id" permet de les cocher (une fois cochés, ils disparaissent). Ne jamais changer un id.
 const RAPPELS = [
-  { id: "rap-planning-groupe", titre: "Retrouver le nouveau planning du groupe", note: "Le 23/12 est une Sprint 5 review : la MS2 et la semaine de STAB ont sans doute bougé." },
   { id: "rap-date-eda",  titre: "Confirmer la date de l'état de l'art", note: "En janvier, date précise à venir. Les tâches ont une limite provisoire au 11 janvier." },
 ];
 
