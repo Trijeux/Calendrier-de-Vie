@@ -34,8 +34,7 @@ const SEMAINE_TYPE = {
   ],
   3: [
     { debut: "09:30", fin: "10:00", cat: "focus",   titre: "Priorité de la semaine" },
-    { debut: "10:00", fin: "10:15", cat: "groupe",  titre: "Stand-up meeting (max 10h20)" },
-    { debut: "10:15", fin: "11:00", cat: "groupe",  titre: "Playtest avec les artistes" },
+    { debut: "10:00", fin: "11:00", cat: "groupe", titre: "Playtest avec les artistes" },
     { debut: "11:00", fin: "12:00", cat: "focus",   titre: "Priorité de la semaine" },
     { debut: "14:00", fin: "16:30", cat: "tampon",  titre: "Tampon imprévus, sinon projets perso (2h)" },
   ],
@@ -189,8 +188,7 @@ const JOURS = {
   ],
   "2027-01-13": [
     { debut: "09:30", fin: "10:00", cat: "focus",  titre: "Priorité de la semaine" },
-    { debut: "10:00", fin: "10:15", cat: "groupe", titre: "Stand-up meeting (max 10h20)" },
-    { debut: "10:15", fin: "11:00", cat: "groupe", titre: "Playtest avec les artistes" },
+    { debut: "10:00", fin: "11:00", cat: "groupe", titre: "Playtest avec les artistes" },
     { debut: "11:00", fin: "12:00", cat: "focus",  titre: "Priorité de la semaine" },
     { debut: "13:30", fin: "14:50", cat: "perso",  titre: "Présentation des projets perso", lieu: "Salle Leman" },
     { debut: "14:50", fin: "16:30", cat: "tampon", titre: "Tampon imprévus" },
