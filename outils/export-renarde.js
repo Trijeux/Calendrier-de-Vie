@@ -94,9 +94,12 @@ const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/cs
 
   // Regroupement en répétitions hebdomadaires : un même créneau (même titre, heure, notes, réglages)
   // qui revient les mêmes jours plusieurs semaines de suite devient un seul événement
-  // repeat "weekly" (weekdays = jours JS, 0 = dimanche ; until = dernière date incluse).
-  // Une semaine différente (exception, vacances, review…) coupe la série.
+  // repeat "weekly" (weekdays : 1 = lundi … 7 = dimanche ; until = dernière date incluse ;
+  // skipped = jours sautés). Format décrit dans outils/FORMAT_JSON-renarde.md.
+  // Si la série aurait plus de jours sautés que de vrais jours, on coupe en séries de semaines identiques.
   const jourDe = (s) => { const [y, m, j] = s.split("-").map(Number); return new Date(Date.UTC(y, m - 1, j)); };
+  const jourIso = (s) => jourDe(s).getUTCDay() || 7;
+  const isoDe = (t) => new Date(t).toISOString().slice(0, 10);
   const semaineNo = (s) => Math.floor((jourDe(s).getTime() / 86400000 + 3) / 7); // semaines du lundi
   const parCle = {};
   evenements.forEach((e) => {
@@ -104,7 +107,24 @@ const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/cs
     (parCle[cle] = parCle[cle] || []).push(e);
   });
   const series = [];
+  const serieId = (premier) => "cdv-" + crypto.createHash("sha1").update("serie|" + premier.id).digest("hex").slice(0, 16);
   Object.values(parCle).forEach((liste) => {
+    // 1) Une seule série avec jours sautés, si elle est assez dense.
+    if (liste.length >= 2) {
+      const tri = [...liste].sort((x, y) => x.date.localeCompare(y.date));
+      const jours = [...new Set(tri.map((e) => jourIso(e.date)))].sort((x, y) => x - y);
+      const presents = new Set(tri.map((e) => e.date));
+      const skipped = [];
+      for (let t = jourDe(tri[0].date).getTime(); t <= jourDe(tri[tri.length - 1].date).getTime(); t += 86400000) {
+        const d = isoDe(t);
+        if (jours.includes(jourIso(d)) && !presents.has(d)) skipped.push(d);
+      }
+      if (skipped.length <= tri.length) {
+        series.push({ ...tri[0], id: serieId(tri[0]), repeat: "weekly", weekdays: jours, until: tri[tri.length - 1].date, skipped });
+        return;
+      }
+    }
+    // 2) Sinon : séries de semaines consécutives identiques.
     const semaines = new Map();
     liste.forEach((e) => {
       const n = semaineNo(e.date);
@@ -112,17 +132,16 @@ const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/cs
       semaines.get(n).push(e);
     });
     const nums = [...semaines.keys()].sort((x, y) => x - y);
-    const sig = (n) => semaines.get(n).map((e) => jourDe(e.date).getUTCDay()).sort().join(",");
+    const sig = (n) => semaines.get(n).map((e) => jourIso(e.date)).sort().join(",");
     let run = [];
     const fermer = () => {
       if (!run.length) return;
       const tous = run.flatMap((n) => semaines.get(n)).sort((x, y) => x.date.localeCompare(y.date));
       const premier = tous[0];
-      if (tous.length === 1) series.push({ ...premier, repeat: "none", weekdays: [], until: null });
+      if (tous.length === 1) series.push({ ...premier, repeat: "none", weekdays: [], until: null, skipped: [] });
       else {
         const weekdays = sig(run[0]).split(",").map(Number);
-        const id = "cdv-" + crypto.createHash("sha1").update("serie|" + premier.id).digest("hex").slice(0, 16);
-        series.push({ ...premier, id, repeat: "weekly", weekdays, until: tous[tous.length - 1].date });
+        series.push({ ...premier, id: serieId(premier), repeat: "weekly", weekdays, until: tous[tous.length - 1].date, skipped: [] });
       }
       run = [];
     };
@@ -143,7 +162,7 @@ const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/cs
     nouveau.events[e.id] = { empreinte, updatedAt };
     delete nouveau.deleted[e.id];
     return { id: e.id, date: e.date, time: e.time, title: e.title, notes: e.notes, category: e.category,
-      reminder: e.reminder, repeat: e.repeat, weekdays: e.weekdays, until: e.until, alarm: e.alarm,
+      reminder: e.reminder, repeat: e.repeat, weekdays: e.weekdays, until: e.until, skipped: e.skipped, alarm: e.alarm,
       alarmSoundAndroid: null, alarmSoundPc: null, alarmMediaAndroid: null, alarmMediaPc: null, updatedAt };
   });
   Object.keys(ancien.events).forEach((id) => { if (!nouveau.events[id]) nouveau.deleted[id] = maintenant; });
