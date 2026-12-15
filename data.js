@@ -94,10 +94,11 @@ const ECHEANCES = [
   { date: "2026-12-23", heure: "09:30", cat: "groupe",  titre: "Sprint 5 review (groupe, à distance)", note: "Exceptionnellement un mercredi. Le planning du groupe a changé." },
   { date: "2026-11-26", heure: "13:30", cat: "perso",   titre: "Présentation des projets perso (Solo Rhyme + jeu de cartes)", lieu: "Salle Leman" },
   { date: "2026-12-17", heure: "09:30", cat: "jeu",     titre: "Rendu du support de présentation Advanced Specialised Project (le jeu)", note: "Échéance notée (sommatif) dans le planning école du 15/12." },
-  { date: "2026-12-18", heure: "09:30", cat: "jeu",     titre: "F3 Présentation Advanced Specialised Project (le jeu)", lieu: "Carouge (locaux de l'école)" },
+  { date: "2026-12-18", heure: "09:30", cat: "jeu",     titre: "F3 Présentation Advanced Specialised Project (le jeu) : section Games Programming", lieu: "SAE Genève, Carouge", note: "9h30-11h15 pour la section, 15 min par étudiant (10 min de présentation + 5 min de feedback). Ordre de passage donné par le responsable de section. Arriver quelques minutes avant." },
   { date: "2027-01-13", heure: "13:30", cat: "perso",   titre: "Présentation des projets perso (Solo Rhyme + jeu de cartes)", lieu: "Salle Leman" },
   { date: "2027-01-14", heure: "09:30", cat: "groupe",  titre: "Sprint 6 review (groupe)", lieu: "Petit Muveran" },
   { date: "2027-01-15", heure: "09:30", cat: "memoire", titre: "Rendu du Major Project Proposal (Portfolio Creative Studio 3)" },
+  { date: "2027-01-15", heure: "09:30", cat: "memoire", titre: "F1.2 Présentation orale : état de l'art (Major Project)" },
   { date: "2027-01-29", heure: "09:30", cat: "memoire", titre: "F1.3 Présentation orale : méthodologie" },
   { date: "2027-02-04", heure: "",      cat: "groupe",  titre: "Sprint 7 review (groupe)" },
   { date: "2027-02-09", heure: "14:00", cat: "groupe",  titre: "Build final avant la MS3 review (groupe)" },
@@ -135,7 +136,7 @@ const SEMAINES = {
   "2026-12-21": { focus: "jeu",     conseil: "Sprint 5 review du groupe mercredi 23 au matin (à distance). Lundi et mardi calmes, puis repos complet dès le 24." },
   "2026-12-28": { focus: "repos",   conseil: "Repos. Rien à faire." },
   "2027-01-04": { focus: "groupe",  conseil: "École fermée, sprint vacances pour le groupe, fin de la PoC (pas besoin de beaucoup bosser). Priorité au Major Project Proposal." },
-  "2027-01-11": { focus: "memoire", conseil: "Le groupe démarre la Vertical Slice (jusqu'à la MS3 du 11 février). Présentation perso mercredi 13h30 (dans tes heures perso), Sprint 6 review du groupe jeudi, Proposal vendredi 9h30. Rien d'autre de lourd." },
+  "2027-01-11": { focus: "memoire", conseil: "Le groupe démarre la Vertical Slice (jusqu'à la MS3 du 11 février). Présentation perso mercredi 13h30 (dans tes heures perso), Sprint 6 review du groupe jeudi, et vendredi 9h30 : rendu du Proposal + présentation de l'état de l'art. Semaine chargée : finis le support de l'état de l'art et le Proposal avant (semaine du 4), pour que cette semaine ne serve qu'à relire." },
 };
 
 // ---------------------------------------------------------------------
@@ -201,15 +202,16 @@ const JOURS = {
     { debut: "14:00", fin: "16:30", cat: "groupe", titre: "Groupe : sprint vacances, fin de la PoC (léger)" },
   ],
   "2026-12-18": [
-    { debut: "09:30", fin: "12:30", cat: "jeu",    titre: "Présentation du jeu (Advanced Specialised Project)", lieu: "Carouge (locaux de l'école)" },
-    { debut: "13:30", fin: "16:30", cat: "jeu",    titre: "Présentation du jeu (Advanced Specialised Project)", lieu: "Carouge (locaux de l'école)" },
+    { debut: "09:30", fin: "11:15", cat: "jeu",    titre: "Présentation du jeu (Advanced Specialised Project) : 15 min, ordre de passage donné par le responsable de section", lieu: "SAE Genève, Carouge" },
+    { debut: "après-midi", cat: "repos", titre: "Repos : grosse semaine, rien de prévu" },
   ],
   "2027-01-14": [
     { debut: "09:30", fin: "12:30", cat: "groupe", titre: "Sprint 6 review (avec les profs)", lieu: "Petit Muveran" },
     { debut: "13:30", fin: "16:30", cat: "groupe", titre: "Sprint 6 review (avec les profs)", lieu: "Petit Muveran" },
   ],
   "2027-01-15": [
-    { debut: "09:30", fin: "",      cat: "memoire", titre: "Rendu du Major Project Proposal" },
+    { debut: "09:30", fin: "",      cat: "memoire", titre: "Rendu du Major Project Proposal (avant 9h30)" },
+    { debut: "09:30", fin: "12:30", cat: "memoire", titre: "F1.2 Présentation orale : état de l'art" },
   ],
 };
 
@@ -219,19 +221,19 @@ const JOURS = {
 //  (c'est lui qui garde la coche sur le téléphone).
 // ---------------------------------------------------------------------
 const TACHES = [
-  { id: "mem-sources",     cat: "memoire", pour: "2026-11-20", echeance: "2027-01-11", titre: "État de l'art : liste des sources principales" },
+  { id: "mem-sources",     cat: "memoire", pour: "2026-11-20", echeance: "2027-01-15", titre: "État de l'art : liste des sources principales" },
   { id: "jeu-demo-17",     cat: "jeu",     pour: "2026-11-23", echeance: "2026-12-17", titre: "Jeu : décider ce que tu montres le 18 décembre" },
   { id: "perso-pres",      cat: "perso",   pour: "2026-11-25", echeance: "2026-11-26", titre: "Préparer la présentation perso (Solo Rhyme + jeu de cartes)" },
-  { id: "mem-inspi",       cat: "memoire", pour: "2026-11-27", echeance: "2027-01-11", titre: "État de l'art : inspirations et modèles d'analyse" },
-  { id: "mem-jet",         cat: "memoire", pour: "2026-12-11", echeance: "2027-01-11", titre: "État de l'art : premier jet complet" },
+  { id: "mem-inspi",       cat: "memoire", pour: "2026-11-27", echeance: "2027-01-15", titre: "État de l'art : inspirations et modèles d'analyse" },
+  { id: "mem-jet",         cat: "memoire", pour: "2026-12-11", echeance: "2027-01-15", titre: "État de l'art : premier jet complet" },
   { id: "jeu-version",     cat: "jeu",     pour: "2026-12-09", echeance: "2026-12-18", titre: "Jeu : version présentable" },
-  { id: "mem-support",     cat: "memoire", pour: "2027-01-07", echeance: "2027-01-11", titre: "État de l'art : support de présentation" },
+  { id: "mem-support",     cat: "memoire", pour: "2027-01-07", echeance: "2027-01-15", titre: "État de l'art : support de présentation" },
   { id: "jeu-support",     cat: "jeu",     pour: "2026-12-15", echeance: "2026-12-17", titre: "Jeu : support de présentation (à rendre jeudi 17 avant 9h30)" },
   { id: "prop-plan",       cat: "memoire", pour: "2027-01-06", echeance: "2027-01-15", titre: "Major Project Proposal : plan" },
   { id: "grp-stab",        cat: "groupe",  pour: "2026-12-22", echeance: "2026-12-23", titre: "Groupe : préparer la Sprint 5 review" },
-  { id: "prop-redac",      cat: "memoire", pour: "2027-01-12", echeance: "2027-01-15", titre: "Major Project Proposal : rédaction" },
+  { id: "prop-redac",      cat: "memoire", pour: "2027-01-08", echeance: "2027-01-15", titre: "Major Project Proposal : rédaction" },
   { id: "perso-pres-jan",  cat: "perso",   pour: "2027-01-12", echeance: "2027-01-13", titre: "Préparer la présentation perso de janvier (dans tes heures perso)" },
-  { id: "prop-rendu",      cat: "memoire", pour: "2027-01-14", echeance: "2027-01-15", titre: "Major Project Proposal : relecture et rendu" },
+  { id: "prop-rendu",      cat: "memoire", pour: "2027-01-13", echeance: "2027-01-15", titre: "Major Project Proposal : relecture et rendu" },
 ];
 
 // ---------------------------------------------------------------------
@@ -240,7 +242,6 @@ const TACHES = [
 // ---------------------------------------------------------------------
 // "id" permet de les cocher (une fois cochés, ils disparaissent). Ne jamais changer un id.
 const RAPPELS = [
-  { id: "rap-date-eda",  titre: "Confirmer la date de l'état de l'art", note: "En janvier, date précise à venir. Les tâches ont une limite provisoire au 11 janvier." },
 ];
 
 // ---------------------------------------------------------------------

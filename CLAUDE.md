@@ -50,5 +50,5 @@ sous forme de PWA publiée sur https://trijeux.github.io/Calendrier-de-Vie/ (Git
 - Semaines summatives (pas de cours) : 16-20/11, 15-19/02, 03-07/05, 19-23/07 ; corrections 26-30/07. Fériés : 26/03, 29/03, 06/05, 17/05.
 
 ## Infos en attente (au 05/11/2026)
-- Jeu 17 déc 2026 9h30 = rendu du support de présentation du jeu (ASP) ; ven 18 déc = présentation du jeu (ASP) à Carouge, dans les locaux de l'école (confirmé par l'utilisateur le 15/12 ; pas de présentation du Projet commun ce jour-là). Mer 23/12 = Sprint 5 review à distance (voir Projet de groupe). Présentation perso : mer 13/01 13h30, salle Leman. La présentation de l'état de l'art (mémoire) est confirmée en janvier 2027, date précise à venir (limite provisoire des tâches : 11 janv).
+- Jeu 17 déc 2026 9h30 = rendu du support de présentation du jeu (ASP) ; ven 18 déc = présentation du jeu (ASP) à SAE Genève, Carouge, créneau Games Programming 9h30-11h15 (15 min par étudiant, ordre donné par le responsable de section) ; pas de présentation du Projet commun ce jour-là, et pas de rendu à 23h59. Mer 23/12 = Sprint 5 review à distance (voir Projet de groupe). Présentation perso : mer 13/01 13h30, salle Leman. F1.2 Présentation orale de l'état de l'art (mémoire) : ven 15 janv 2027 à 9h30, même matin que le rendu du Proposal.
 - Indisponible du 24 déc 2026 au 2 janv 2027. École fermée jusqu'au 8 janv.
