@@ -146,7 +146,7 @@
     }
 
     // Jour de review du groupe (sprint ou milestone) : horaires de l'école, avec les profs.
-    const review = !P.JOURS[s] && ECHEANCES.find((e) => e.date === s && e.cat === "groupe" && /review/i.test(e.titre));
+    const review = !P.JOURS[s] && ECHEANCES.find((e) => e.date === s && e.cat === "groupe" && /review/i.test(e.titre) && !/build/i.test(e.titre));
     if (review && !speSet.has(s)) {
       const [[a1, f1], [a2, f2]] = P.HORAIRES_ECOLE || [["09:30", "12:30"], ["13:30", "16:30"]];
       blocs = [

@@ -1,6 +1,8 @@
 // Exporte tout le planning (jours + échéances) au format "calendrier-renarde"
 // pour l'autre appli de l'utilisateur.
-// Usage : node outils/export-renarde.js <fichier-sortie.json>
+// Usage : node outils/export-renarde.js <fichier-sortie.json> [dernier-fichier-de-l-utilisateur.json]
+// Si on donne le dernier fichier exporté par l'utilisateur, ses propres événements (id hors "cdv-")
+// et ses suppressions sont recopiés tels quels.
 // Les id sont stables : un événement inchangé garde son id et son updatedAt,
 // un événement disparu passe dans "deleted". L'état est gardé dans outils/renarde-etat.json.
 const fs = require("fs");
@@ -47,8 +49,28 @@ const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/cs
   const hh = (h) => (/^\d\d:\d\d$/.test(h || "") ? h : null);
   const fmt = (h) => { const [a, b] = h.split(":"); return `${Number(a)}h${b === "00" ? "" : b}`; };
   const label = (c) => (brut.cats[c] ? brut.cats[c].label : c);
+  // Doublons : une échéance qui a déjà son créneau le même jour (même heure ou sans heure,
+  // et un mot important en commun) n'est pas exportée (l'utilisateur les supprime à la main).
+  const VIDES = new Set(["avant", "groupe", "projet", "profs", "distance"]);
+  const mots = (t) => new Set(t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").split(/[^a-z0-9]+/).filter((m) => m.length >= 5 && !VIDES.has(m)));
+  const blocsDu = {};
+  brut.evts.filter((e) => e.type === "bloc").forEach((b) => { (blocsDu[b.date] = blocsDu[b.date] || []).push(b); });
+  const doublon = (e) => (blocsDu[e.date] || []).some((b) => {
+    const h = hh(e.heure);
+    const memeHeure = !h || !hh(b.debut) || h === b.debut || h === b.fin;
+    const mb = mots(b.titre);
+    return memeHeure && [...mots(e.titre)].some((m) => mb.has(m));
+  });
+  // Réglages voulus par l'utilisateur (vus dans son fichier du 15/12) :
+  // travail = tout sauf la vie perso et le repos ; rappel à l'heure (0) partout ;
+  // alarme pour ce qui se fait avec d'autres à heure fixe (stand-up, playtest, review, cours, réunion, présentation).
+  const categorie = (c) => (c === "vie" || c === "repos" ? "perso" : "travail");
+  const ALARME = /stand-up|playtest|review|r[ée]union|pr[ée]sentation|suivi/i;
+  const alarme = (e) => e.type === "bloc" && !!hh(e.debut) && (e.cat === "cours" || ALARME.test(e.titre)) && !/rendu|build/i.test(e.titre);
+  const ignores = brut.evts.filter((e) => e.type === "echeance" && doublon(e));
+  console.log("Échéances en doublon non exportées :\n" + ignores.map((e) => `  ${e.date} ${e.titre}`).join("\n"));
   const vus = {};
-  const evenements = brut.evts.map((e) => {
+  const evenements = brut.evts.filter((e) => !ignores.includes(e)).map((e) => {
     const time = hh(e.debut != null ? e.debut : e.heure);
     const notes = [];
     if (e.type === "echeance") {
@@ -67,7 +89,7 @@ const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/cs
     const cle = `${e.type}|${e.date}|${e.debut != null ? e.debut : e.heure}|${e.titre}`;
     vus[cle] = (vus[cle] || 0) + 1;
     const id = "cdv-" + crypto.createHash("sha1").update(cle + "|" + vus[cle]).digest("hex").slice(0, 16);
-    return { id, date: e.date, time, title, notes: notes.join(" · "), category: "perso" };
+    return { id, date: e.date, time, title, notes: notes.join(" · "), category: categorie(e.cat), reminder: 0, alarm: alarme(e) };
   });
 
   const ancien = fs.existsSync(ETAT) ? JSON.parse(fs.readFileSync(ETAT, "utf8")) : { events: {}, deleted: {} };
@@ -79,12 +101,18 @@ const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/cs
     const updatedAt = a && a.empreinte === empreinte ? a.updatedAt : maintenant;
     nouveau.events[e.id] = { empreinte, updatedAt };
     delete nouveau.deleted[e.id];
-    return { ...e, reminder: null, repeat: "none", weekdays: [], until: null, alarm: false,
+    return { ...e, repeat: "none", weekdays: [], until: null,
       alarmSoundAndroid: null, alarmSoundPc: null, alarmMediaAndroid: null, alarmMediaPc: null, updatedAt };
   });
   Object.keys(ancien.events).forEach((id) => { if (!nouveau.events[id]) nouveau.deleted[id] = maintenant; });
 
-  fs.writeFileSync(sortie, JSON.stringify({ format: "calendrier-renarde", version: 1, events, deleted: nouveau.deleted }, null, 4));
+  const deleted = { ...nouveau.deleted };
+  if (process.argv[3]) {
+    const u = JSON.parse(fs.readFileSync(process.argv[3], "utf8"));
+    (u.events || []).filter((e) => !String(e.id).startsWith("cdv-")).forEach((e) => events.push(e));
+    Object.entries(u.deleted || {}).forEach(([id, t]) => { if (!nouveau.events[id] && !(id in deleted)) deleted[id] = t; });
+  }
+  fs.writeFileSync(sortie, JSON.stringify({ format: "calendrier-renarde", version: 1, events, deleted }, null, 4));
   fs.writeFileSync(ETAT, JSON.stringify(nouveau, null, 1));
   console.log(`${events.length} événements, ${Object.keys(nouveau.deleted).length} supprimés -> ${sortie}`);
 })();
